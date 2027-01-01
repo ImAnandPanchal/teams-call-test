@@ -4,18 +4,46 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'">
   <title>Incoming call — RakataHolly</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main>
-    <h1>Incoming call</h1>
-    <p id="message">Opening the RakataHolly call popup…</p>
-    <p>If nothing happens, use the button below.</p>
-    <button id="openButton" type="button">Open RakataHolly</button>
-    <p class="note">Your browser may ask once for permission to open the RakataHolly app.</p>
+  <div class="backdrop" aria-hidden="true">
+    <span class="tile tile-magenta"></span>
+    <span class="tile tile-purple"></span>
+    <span class="tile tile-amber"></span>
+    <span class="tile tile-ink"></span>
+  </div>
+
+  <main class="shell">
+    <section class="card" aria-labelledby="pageTitle">
+      <header class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <span class="brand-square brand-square-magenta"></span>
+          <span class="brand-square brand-square-purple"></span>
+          <span class="brand-square brand-square-amber"></span>
+        </span>
+        <span class="brand-name">RakataHolly</span>
+      </header>
+
+      <div class="signal-mark" aria-hidden="true">
+        <span class="signal-square signal-magenta"></span>
+        <span class="signal-square signal-purple"></span>
+        <span class="signal-square signal-amber"></span>
+      </div>
+
+      <h1 id="pageTitle">Opening your call details</h1>
+      <h1 id="invalidTitle" class="invalid-title">This call link needs checking</h1>
+      <p id="message" class="message" role="status" aria-live="polite">Opening the RakataHolly call popup…</p>
+
+      <button id="openButton" type="button">Open RakataHolly</button>
+
+      <p class="note">If nothing happens, use the button above. Your browser may ask once for permission to open the RakataHolly app.</p>
+    </section>
   </main>
+
   <script src="app.js"></script>
 </body>
 </html>
